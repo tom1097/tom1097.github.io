@@ -80,9 +80,8 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
 .brand:hover { text-decoration: none; }
 .brand .dot {
-  width: 26px; height: 26px; border-radius: 7px; display: inline-grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--bg);
-  font-size: 11px; font-weight: 700; letter-spacing: 0;
+  width: 26px; height: 26px; border-radius: 7px; object-fit: cover; display: block;
+  box-shadow: 0 0 0 1px var(--line);
 }
 nav { display: flex; gap: 18px; align-items: center; font-size: 14px; }
 nav .nav-links { display: flex; gap: 18px; }
@@ -104,9 +103,8 @@ nav a:hover { color: var(--text); text-decoration: none; }
 }
 .hero-head { display: flex; align-items: center; gap: 22px; }
 .avatar {
-  flex: none; width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--bg);
-  font-size: 30px; font-weight: 700; letter-spacing: -.02em; box-shadow: var(--shadow);
+  flex: none; width: 84px; height: 84px; border-radius: 22px; display: block; object-fit: cover;
+  background: var(--chip); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line), var(--shadow);
 }
 .hero .role {
   font: 500 13px/1 "JetBrains Mono", ui-monospace, monospace;
@@ -209,7 +207,7 @@ footer a { color: var(--muted); }
   .projects, .skills, .edu { grid-template-columns: 1fr; }
   .hero { padding-top: 44px; }
   .hero-head { gap: 16px; }
-  .avatar { width: 64px; height: 64px; border-radius: 18px; font-size: 23px; }
+  .avatar { width: 64px; height: 64px; border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -229,7 +227,7 @@ footer a { color: var(--muted); }
   .print-contact a { color: var(--text); }
   .hero { padding: 0 0 8px; }
   .hero-head { gap: 14px; }
-  .avatar { width: 52px; height: 52px; border-radius: 12px; font-size: 19px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .avatar { width: 56px; height: 56px; border-radius: 12px; box-shadow: none; }
   .hero h1 { font-size: 26pt; }
   .hero p.lead { font-size: 11pt; margin: 12px 0 0; }
   .stats { margin: 14px 0 0; gap: 8px; }
@@ -253,7 +251,7 @@ footer a { color: var(--muted); }
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><span class="dot">TP</span>Tom Pham</a>
+    <a class="brand" href="#"><img class="dot" src="tom-pham.jpg" alt="" width="26" height="26">Tom Pham</a>
     <nav>
       <span class="nav-links">
         <a href="#about">About</a>
@@ -272,14 +270,14 @@ footer a { color: var(--muted); }
 <main class="wrap">
   <div class="hero">
     <div class="hero-head">
-      <div class="avatar" aria-hidden="true">TP</div>
+      <img class="avatar" src="tom-pham.jpg" alt="Photo of Tom Pham" width="84" height="84">
       <div>
         <div class="role">Fullstack Engineer · Ho Chi Minh City</div>
         <h1>Tom Pham</h1>
         <p class="alt">Pham Van Toi</p>
       </div>
     </div>
-    <p class="lead">7+ years building web applications for enterprise clients in the UK, Japan and China. Strongest on the back end with <b>PHP, Node.js and SQL</b>; comfortable on the front end with <b>React, Vue.js and TypeScript</b>; at home on <b>Microsoft Azure</b>.</p>
+    <p class="lead">7+ years building web applications for enterprise clients in the UK, Japan and China. Strongest on the back end with <b>PHP, Node.js and SQL</b>; comfortable on the front end with <b>Vue.js and TypeScript</b>; experienced with <b>Microsoft Azure</b>.</p>
     <p class="print-contact">Ho Chi Minh City, Vietnam · <a href="mailto:tomiot8485@gmail.com">tomiot8485@gmail.com</a> · <a href="https://github.com/tom1097">github.com/tom1097</a> · <a href="https://tom1097.github.io/">tom1097.github.io</a></p>
     <div class="links">
       <a class="btn primary" href="mailto:tomiot8485@gmail.com">
@@ -297,7 +295,7 @@ footer a { color: var(--muted); }
     </div>
     <div class="stats">
       <div class="stat"><b>7+</b><span>years building web applications</span></div>
-      <div class="stat"><b>PHP 8.2</b><span>enterprise platform upgraded from 7.2</span></div>
+      <div class="stat"><b>PHP 8.2</b><span>two enterprise platforms upgraded from PHP 5.6 and 7.2</span></div>
       <div class="stat"><b>~87 → 17</b><span>queries per page load after tuning</span></div>
       <div class="stat"><b>8,000+</b><span>automated tests in the Node.js rebuild</span></div>
     </div>
@@ -305,8 +303,8 @@ footer a { color: var(--muted); }
 
   <section id="about" class="about">
     <h2>About</h2>
-    <p>Fullstack engineer with 7+ years building web applications for enterprise clients in the UK, Japan and China. Strongest on the back end: PHP (Laravel, Drupal, Yii, CodeIgniter) and Node.js, with REST APIs on SQL Server and MySQL. Comfortable on the front end with React, Vue.js (2 and 3) and TypeScript.</p>
-    <p>At Li &amp; Fung I modernise a large enterprise workflow platform: upgraded it to PHP 8.2, moved its databases to Azure, optimised performance and fixed penetration-test findings. I am now leading its rebuild on Node.js and React, backed by 8,000+ automated tests. I also run AI coding agents in the team's delivery process. I work in English every day, in Agile/Scrum with Jira.</p>
+    <p>Fullstack engineer with 7+ years building web applications for enterprise clients in the UK, Japan and China. Strongest on the back end: PHP (Laravel, Drupal, Yii, CodeIgniter) and Node.js, with REST APIs on SQL Server and MySQL. Comfortable on the front end with Vue.js (2 and 3) and TypeScript.</p>
+    <p>At Li &amp; Fung I modernise a large enterprise workflow platform and the OneTouch staff app: upgraded both to PHP 8.2 (from 7.2 and 5.6), moved their databases to Azure, optimised performance and fixed penetration-test findings. I am now leading the workflow platform's rebuild on Node.js and React, backed by 8,000+ automated tests. I also run AI coding agents in the team's delivery process. I work in English every day, in Agile/Scrum with Jira.</p>
   </section>
 
   <section id="projects" class="no-print">
@@ -348,7 +346,7 @@ footer a { color: var(--muted); }
       </div>
       <div class="skill-card">
         <h3>Front end</h3>
-        <div class="chips"><span class="chip">React</span><span class="chip">Vue.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+        <div class="chips"><span class="chip">Vue.js</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">React</span></div>
       </div>
       <div class="skill-card">
         <h3>Databases</h3>
@@ -388,7 +386,7 @@ footer a { color: var(--muted); }
       <p class="summary">Build and maintain the group's internal workflow platform and staff apps: approvals, leave, expense and travel claims, car booking and business card orders. Stack: Drupal 7, Laravel REST API, Yii 1.1, Node.js and React, MySQL and SQL Server on Microsoft Azure.</p>
       <ul>
         <li><b>Platform rebuild:</b> leading the port of the workflow platform from PHP/Drupal to Node.js 26, Express 5 and React 19 with Vite (in progress, running on DEV). PHP behaviour is pinned with golden tests against PHP 8.2, with 8,000+ automated Vitest tests. Added Entra ID single sign-on through Azure App Service Authentication and moved CI/CD from Bitbucket to Azure Pipelines.</li>
-        <li><b>Platform upgrade:</b> upgraded Drupal 7.75 to 7.103 and PHP 7.2 to 8.2. Fixed PHP 8 fatal errors and warnings across dozens of custom modules and database-stored pages without changing behaviour for users.</li>
+        <li><b>Platform upgrades:</b> upgraded the OneTouch staff app backend (Yii) from PHP 5.6 to 8.2, and the workflow platform from Drupal 7.75 to 7.103 and PHP 7.2 to 8.2. Fixed PHP 8 fatal errors and warnings across dozens of custom modules and database-stored pages without changing behaviour for users.</li>
         <li><b>API development:</b> built and maintained REST APIs for three systems: the Laravel API behind the workflow platform (fixed its Laravel 12 rebuild: CSRF, model mapping, cached configuration), the OneTouch staff app API (Yii, PHP 8.2, token authentication) and the news portal's Express API (TypeScript, Zod validation, rate limiting).</li>
         <li><b>Performance:</b> cut the approvals page from ~87 to ~17 database queries per load, and its data refresh from about 3 minutes to about 20–30 seconds by running web-service calls in parallel.</li>
         <li><b>Cloud migration:</b> moved the MySQL databases to Azure Database for MySQL Flexible Server, with per-environment accounts.</li>
